@@ -1,0 +1,17 @@
+<!-- Custom Wazuh rules for the AD attack-detection lab -->
+<group name="kerberoasting,attack,">
+
+  <!-- Kerberoasting: a Kerberos service ticket (4769) requested with the weak
+       RC4 encryption type (0x17). Normal services use AES (0x12), so an RC4
+       request for a service account is a strong Kerberoasting indicator. -->
+  <rule id="100100" level="12">
+    <if_group>windows_security</if_group>
+    <field name="win.system.eventID">^4769$</field>
+    <field name="win.eventdata.ticketEncryptionType">^0x17$</field>
+    <description>Kerberoasting suspected: RC4 service ticket requested</description>
+    <mitre>
+      <id>T1558.003</id>
+    </mitre>
+  </rule>
+
+</group>
